@@ -20,6 +20,8 @@ source ~/.oh-my-zsh/custom/themes/powerlevel10k/powerlevel10k.zsh-theme
 
 alias c="clear"
 alias hg="history | grep"
+# alias obsidian="cd $HOME/Library/Mobile\ Documents/iCloud~md~obsidian/Documents/Obsidian\ Cloud"
 
 path+=("/Library/TeX/texbin")
 alias dotfiles='/usr/bin/git --git-dir=$HOME/.dotfiles/ --work-tree=$HOME'
+export PATH="$HOME/.local/bin:$PATH"
