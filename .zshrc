@@ -5,23 +5,42 @@ if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]
   source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
 fi
 
-export PATH=/opt/homebrew/bin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:
+# PATH: prepend to what /etc/zprofile (path_helper) already set; -U drops duplicates
+typeset -U path fpath
+path=(
+  /opt/homebrew/opt/python@3.14/libexec/bin
+  $HOME/.local/bin
+  /opt/homebrew/bin
+  /opt/homebrew/sbin
+  $path
+)
 
-source $(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+# Completion (Homebrew installs completions into site-functions)
+fpath=(/opt/homebrew/share/zsh/site-functions $fpath)
+autoload -Uz compinit && compinit
+zstyle ':completion:*' menu select
+zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}'
+
+HISTSIZE=100000
+SAVEHIST=100000
+setopt SHARE_HISTORY HIST_IGNORE_ALL_DUPS HIST_IGNORE_SPACE HIST_REDUCE_BLANKS
+
 source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
-ZSH_THEME="powerlevel10k/powerlevel10k"
-
-source ~/.oh-my-zsh/custom/themes/powerlevel10k/powerlevel10k.zsh-theme
+source /opt/homebrew/share/powerlevel10k/powerlevel10k.zsh-theme
 
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 
 
+# Aliases
+alias vi="nvim"
+alias vim="nvim"
+
 alias c="clear"
 alias hg="history | grep"
-# alias obsidian="cd $HOME/Library/Mobile\ Documents/iCloud~md~obsidian/Documents/Obsidian\ Cloud"
+alias obsidian="cd $HOME/Library/Mobile\ Documents/iCloud~md~obsidian/Documents/"
+alias s="cd $HOME/Developer/scratch/"
+alias cc="claude"
 
-path+=("/Library/TeX/texbin")
 alias dotfiles='/usr/bin/git --git-dir=$HOME/.dotfiles/ --work-tree=$HOME'
-export PATH="$HOME/.local/bin:$PATH"
