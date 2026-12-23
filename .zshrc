@@ -39,7 +39,7 @@ alias vim="nvim"
 
 alias c="clear"
 alias hg="history | grep"
-alias obsidian="cd $HOME/Library/Mobile\ Documents/iCloud~md~obsidian/Documents/"
+alias ob="cd $HOME/Library/Mobile\ Documents/iCloud~md~obsidian/Documents/"
 alias s="cd $HOME/Developer/scratch/"
 alias cc="claude"
 
